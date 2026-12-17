@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Watch & Earn - Reward Site</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 16px 0 20px;
+    }
+
+    header h1 {
+      font-size: 24px;
+      color: #38bdf8;
+    }
+
+    header p {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+
+    .balance-card {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .balance-label {
+      font-size: 14px;
+      color: #94a3b8;
+    }
+
+    .balance-amount {
+      font-size: 38px;
+      font-weight: bold;
+      color: #facc15;
+      margin: 6px 0;
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #334155;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: #1e293b;
+      color: #94a3b8;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: #38bdf8;
+      color: #0f172a;
+    }
+
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #22c55e;
+      color: #052e16;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #16a34a;
+    }
+
+    .btn-primary:disabled {
+      background: #475569;
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .ad-box {
+      background: #0f172a;
+      border: 2px dashed #38bdf8;
+      border-radius: 12px;
+      padding: 28px 16px;
+      text-align: center;
+      margin: 14px 0;
+    }
+
+    .ad-timer {
+      font-size: 28px;
+      font-weight: bold;
+      color: #38bdf8;
+      margin-top: 8px;
+    }
+
+    .redeem-option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .redeem-info h3 {
+      font-size: 15px;
+      color: #f1f5f9;
+    }
+
+    .redeem-info p {
+      font-size: 12px;
+      color: #facc15;
+      margin-top: 3px;
+    }
+
+    .btn-redeem {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      background: #f59e0b;
+      color: #0f172a;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f8fafc;
+      margin-top: 8px;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #334155;
+      font-size: 13px;
+    }
+
+    .history-item:last-child {
+      border-bottom: none;
+    }
+
+    .status-pending {
+      background: #f59e0b22;
+      color: #fbbf24;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #22c55e;
+      color: #052e16;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 14px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      display: none;
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>🎁 Watch & Earn</h1>
+      <p>অ্যাড দেখুন, কয়েন জমান এবং রিওয়ার্ড রিডিম করুন</p>
+    </header>
+
+    <!-- ব্যালেন্স কার্ড -->
+    <div class="balance-card">
+      <div class="balance-label">আপনার বর্তমান ব্যালেন্স</div>
+      <div class="balance-amount"><span id="balance">0</span> 🪙</div>
+      <div class="stats-row">
+        <div>আজকের অ্যাড: <strong id="adsWatched">0</strong></div>
+        <div>প্রতি অ্যাড: <strong>+10 কয়েন</strong></div>
+      </div>
+    </div>
+
+    <!-- ট্যাব বাটন -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('earn', this)">📺 অ্যাড দেখুন</button>
+      <button class="tab-btn" onclick="switchTab('redeem', this)">💰 রিডিম</button>
+      <button class="tab-btn" onclick="switchTab('history', this)">📜 হিস্ট্রি</button>
+    </div>
+
+    <!-- ট্যাব ১: অ্যাড দেখা -->
+    <div id="tab-earn" class="card">
+      <h2 style="font-size: 18px; margin-bottom: 8px;">ভিডিও অ্যাড দেখুন</h2>
+      <p style="font-size: 13px; color: #94a3b8;">
+        নিচের বাটনে ক্লিক করে ১০ সেকেন্ড অ্যাড দেখুন। সময় শেষ হলেই আপনার ব্যালেন্সে ১০ কয়েন যোগ হবে।
+      </p>
+
+      <div id="adArea" class="ad-box hidden">
+        <div style="font-size: 14px; color: #cbd5e1;">📢 বিজ্ঞাপন চলছে... দয়া করে অপেক্ষা করুন</div>
+        <div class="ad-timer"><span id="timer">10</span>s</div>
+        <div style="font-size: 11px; color: #64748b; margin-top: 8px;">(লাইভ সাইটে এখানে আসল Adsterra/Monetag/AdSense অ্যাড দেখাবে)</div>
+      </div>
+
+      <button id="watchBtn" class="btn-primary" style="margin-top: 14px;" onclick="startAd()">
+        ▶️ Watch Ad (+10 Coins)
+      </button>
+    </div>
+
+    <!-- ট্যাব ২: রিডিম -->
+    <div id="tab-redeem" class="card hidden">
+      <h2 style="font-size: 18px; margin-bottom: 12px;">রিওয়ার্ড রিডিম করুন</h2>
+
+      <div class="redeem-option">
+        <div class="redeem-info">
+          <h3>bKash (১০ টাকা)</h3>
+          <p>প্রয়োজন: 100 কয়েন</p>
+        </div>
+        <button class="btn-redeem" onclick="selectRedeem('bKash - 10 BDT', 100, 'বিকাশ নাম্বার দিন')">রিডিম</button>
+      </div>
+
+      <div class="redeem-option">
+        <div class="redeem-info">
+          <h3>Nagad (২০ টাকা)</h3>
+          <p>প্রয়োজন: 200 কয়েন</p>
+        </div>
+        <button class="btn-redeem" onclick="selectRedeem('Nagad - 20 BDT', 200, 'নগদ নাম্বার দিন')">রিডিম</button>
+      </div>
+
+      <div class="redeem-option">
+        <div class="redeem-info">
+          <h3>Free Fire (২৫ ডায়মন্ড)</h3>
+          <p>প্রয়োজন: 150 কয়েন</p>
+        </div>
+        <button class="btn-redeem" onclick="selectRedeem('FF - 25 Diamonds', 150, 'আপনার FF UID দিন')">রিডিম</button>
+      </div>
+
+      <!-- রিডিম ফর্ম -->
+      <div id="redeemForm" class="hidden" style="margin-top: 16px; border-top: 1px solid #334155; padding-top: 14px;">
+        <h3 id="selectedTitle" style="font-size: 15px; color: #38bdf8;"></h3>
+        <input type="text" id="accountInput" placeholder="নাম্বার বা আইডি লিখুন" />
+        <button class="btn-primary" onclick="confirmRedeem()">রিকোয়েস্ট সাবমিট করুন</button>
+      </div>
+    </div>
+
+    <!-- ট্যাব ৩: হিস্ট্রি -->
+    <div id="tab-history" class="card hidden">
+      <h2 style="font-size: 18px; margin-bottom: 10px;">রিডিম হিস্ট্রি</h2>
+      <div id="historyList">
+        <p style="font-size: 13px; color: #64748b;">এখনো কোনো রিডিম রিকোয়েস্ট দেওয়া হয়নি।</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // LocalStorage থেকে ডেটা লোড
+    let balance = parseInt(localStorage.getItem('we_balance')) || 0;
+    let adsWatched = parseInt(localStorage.getItem('we_ads')) || 0;
+    let historyData = JSON.parse(localStorage.getItem('we_history')) || [];
+
+    let selectedReward = null;
+    let adInterval = null;
+
+    function updateUI() {
+      document.getElementById('balance').textContent = balance;
+      document.getElementById('adsWatched').textContent = adsWatched;
+      renderHistory();
+    }
+
+    function saveData() {
+      localStorage.setItem('we_balance', balance);
+      localStorage.setItem('we_ads', adsWatched);
+      localStorage.setItem('we_history', JSON.stringify(historyData));
+    }
+
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.style.background = isError ? '#ef4444' : '#22c55e';
+      toast.style.color = isError ? '#fff' : '#052e16';
+      toast.style.display = 'block';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 2500);
+    }
+
+    function switchTab(tabName, btn) {
+      document.getElementById('tab-earn').classList.add('hidden');
+      document.getElementById('tab-redeem').classList.add('hidden');
+      document.getElementById('tab-history').classList.add('hidden');
+
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function startAd() {
+      const watchBtn = document.getElementById('watchBtn');
+      const adArea = document.getElementById('adArea');
+      const timerEl = document.getElementById('timer');
+
+      let timeLeft = 10;
+      timerEl.textContent = timeLeft;
+      adArea.classList.remove('hidden');
+      watchBtn.disabled = true;
+      watchBtn.textContent = 'অ্যাড চলছে...';
+
+      adInterval = setInterval(() => {
+        timeLeft--;
+        timerEl.textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+          clearInterval(adInterval);
+          balance += 10;
+          adsWatched += 1;
+          saveData();
+          updateUI();
+
+          adArea.classList.add('hidden');
+          watchBtn.disabled = false;
+          watchBtn.textContent = '▶️ Watch Ad (+10 Coins)';
+          showToast('✅ অভিনন্দন! +10 কয়েন যোগ হয়েছে');
+        }
+      }, 1000);
+    }
+
+    function selectRedeem(title, cost, placeholder) {
+      if (balance < cost) {
+        showToast('❌ পর্যাপ্ত কয়েন নেই! আরও অ্যাড দেখুন।', true);
+        return;
+      }
+      selectedReward = { title, cost };
+      document.getElementById('selectedTitle').textContent = `${title} (${cost} কয়েন)`;
+      document.getElementById('accountInput').placeholder = placeholder;
+      document.getElementById('accountInput').value = '';
+      document.getElementById('redeemForm').classList.remove('hidden');
+    }
+
+    function confirmRedeem() {
+      if (!selectedReward) return;
+      const account = document.getElementById('accountInput').value.trim();
+
+      if (!account) {
+        showToast('দয়া করে নাম্বার বা আইডি লিখুন!', true);
+        return;
+      }
+
+      if (balance < selectedReward.cost) {
+        showToast('পর্যাপ্ত কয়েন নেই!', true);
+        return;
+      }
+
+      balance -= selectedReward.cost;
+      historyData.unshift({
+        title: selectedReward.title,
+        account: account,
+        cost: selectedReward.cost,
+        date: new Date().toLocaleString('bn-BD'),
+        status: 'Pending'
+      });
+
+      saveData();
+      updateUI();
+
+      document.getElementById('redeemForm').classList.add('hidden');
+      selectedReward = null;
+      showToast('✅ রিডিম রিকোয়েস্ট সফলভাবে পাঠানো হয়েছে!');
+    }
+
+    function renderHistory() {
+      const list = document.getElementById('historyList');
+      if (historyData.length === 0) {
+        list.innerHTML = '<p style="font-size: 13px; color: #64748b;">এখনো কোনো রিডিম রিকোয়েস্ট দেওয়া হয়নি।</p>';
+        return;
+      }
+
+      list.innerHTML = historyData.map(item => `
+        <div class="history-item">
+          <div>
+            <strong>${item.title}</strong><br/>
+            <span style="color:#94a3b8; font-size:12px;">${item.account} • ${item.date}</span>
+          </div>
+          <div style="text-align:right;">
+            <div style="color:#facc15; font-weight:bold;">-${item.cost} 🪙</div>
+            <span class="status-pending">${item.status}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    updateUI();
+  </script>
+</body>
+</html>
+
