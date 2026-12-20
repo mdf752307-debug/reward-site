@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Site</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="header-wrap">
+    <header class="glass-header" aria-label="Site Header">
+      <svg class="header-bg" viewBox="0 0 460 48" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="headerBorderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+            <stop offset="50%" stop-color="#67e8f9" stop-opacity="0.35" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.88" />
+          </linearGradient>
+
+          <linearGradient id="headerBeamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+            <stop id="hdrBeamStop2" offset="50%" stop-color="#2dd4bf" stop-opacity="1" />
+            <stop id="hdrBeamStop3" offset="100%" stop-color="#38bdf8" stop-opacity="1" />
+          </linearGradient>
+
+          <clipPath id="headerClip">
+            <rect x="1" y="1" width="458" height="46" rx="18" ry="18" />
+          </clipPath>
+        </defs>
+
+        <g clip-path="url(#headerClip)">
+          <path id="hdrWaveBack" class="header-water-back" d="" />
+          <path id="hdrWaveFront" class="header-water-front" d="" />
+          <ellipse id="hdrRipple" class="header-ripple" cx="230" cy="24" rx="44" ry="15" />
+        </g>
+
+        <rect class="header-glass-path" x="1" y="1" width="458" height="46" rx="18" ry="18" />
+        <rect class="header-glow-path" x="1" y="1" width="458" height="46" rx="18" ry="18" />
+      </svg>
+
+      <div class="header-inner">
+        <button id="brandBtn" class="brand-chip" type="button">
+          <span class="brand-orb" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3l2.4 5.2L20 10.6l-5.6 2.4L12 18.2l-2.4-5.2L4 10.6l5.6-2.4L12 3z"/>
+            </svg>
+          </span>
+          <span class="brand-meta">
+            <span class="brand-title">AURA // WAVE</span>
+            <span id="headerZoneLabel" class="brand-sub">LIKES ZONE</span>
+          </span>
+        </button>
+
+        <div class="header-actions">
+          <button id="loginBtn" class="login-btn" type="button" aria-label="Login">
+            <svg viewBox="0 0 24 24">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+              <path d="M10 17l5-5-5-5"/>
+              <path d="M15 12H3"/>
+            </svg>
+            <span id="loginBtnText">Login</span>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- Google-Only Login Modal -->
+  <div id="authModal" class="auth-backdrop" role="dialog" aria-modal="true" aria-labelledby="authTitle" aria-hidden="true">
+    <div class="auth-card">
+      <div class="auth-aura" aria-hidden="true"></div>
+      <button id="authCloseBtn" class="auth-close" type="button" aria-label="Close">&times;</button>
+
+      <div class="auth-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+      </div>
+
+      <h2 id="authTitle" class="auth-title">স্বাগতম AURA // WAVE-এ</h2>
+      <p class="auth-subtitle">এই অ্যাকাউন্টে শুধু গুগল দিয়েই নিরাপদে যুক্ত হওয়া যাবে। অন্য কোনো লগইন পদ্ধতি নেই।</p>
+
+      <button id="googleAuthBtn" class="google-btn" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.77-2.4 3.62v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.48z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.01c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.21v3.1C3.18 21.3 7.26 24 12 24z"/>
+          <path fill="#FBBC05" d="M5.28 14.28c-.24-.72-.38-1.49-.38-2.28s.14-1.56.38-2.28V6.62H1.21A11.97 11.97 0 0 0 0 12c0 1.94.46 3.77 1.21 5.38l4.07-3.1z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.26 0 3.18 2.7 1.21 6.62l4.07 3.1c.95-2.85 3.6-4.97 6.72-4.97z"/>
+        </svg>
+        <span id="googleAuthText">Continue with Google</span>
+      </button>
+
+      <div id="authStatus" class="auth-status" aria-live="polite"></div>
+      <p class="auth-footnote">Google OAuth Ready • Passwordless Mode</p>
+    </div>
+  </div>
+
+  <main class="page-content"></main>
+
+  <div class="dock-wrap">
+    <nav class="glass-dock" aria-label="Bottom Navigation">
+      <div id="dockBubble" class="dock-bubble" aria-hidden="true"></div>
+
+      <svg class="dock-bg" viewBox="0 0 400 76" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="dockBorderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+            <stop offset="50%" stop-color="#67e8f9" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.9" />
+          </linearGradient>
+
+          <linearGradient id="dockBeamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+            <stop id="beamStop2" offset="50%" stop-color="#2dd4bf" stop-opacity="1" />
+            <stop id="beamStop3" offset="100%" stop-color="#38bdf8" stop-opacity="1" />
+          </linearGradient>
+
+          <clipPath id="dockClip">
+            <path id="dockClipPath" d="M 24 12 L 376 12 A 26 26 0 0 1 376 64 L 24 64 A 26 26 0 0 1 24 12 Z" />
+          </clipPath>
+        </defs>
+
+        <g class="water-layer" clip-path="url(#dockClip)">
+          <path id="waveBack" class="water-wave-back" d="" />
+          <path id="waveFront" class="water-wave-front" d="" />
+          <path id="waveSurface" class="water-surface-line" d="" />
+          <g id="bubbleLayer"></g>
+        </g>
+
+        <path id="dockPath" class="dock-glass" d="M 24 12 L 376 12 A 26 26 0 0 1 376 64 L 24 64 A 26 26 0 0 1 24 12 Z" />
+        <path id="dockGlowPath" class="dock-glow-line" d="M 24 12 L 376 12 A 26 26 0 0 1 376 64 L 24 64 A 26 26 0 0 1 24 12 Z" />
+      </svg>
+
+      <div class="dock-items">
+        <button class="dock-item" data-index="0" type="button" aria-label="Home">
+          <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+        </button>
+        <button class="dock-item is-active" data-index="1" type="button" aria-label="Likes">
+          <svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.7-9.5-9.4C1.1 7.7 3.5 4.5 7 4.5c2 0 3.7 1 5 2.5 1.3-1.5 3-2.5 5-2.5 3.5 0 5.9 3.2 4.5 6.6-2 4.7-9.5 9.4-9.5 9.4z"/></svg>
+        </button>
+        <button class="dock-item" data-index="2" type="button" aria-label="Add">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+        </button>
+        <button class="dock-item" data-index="3" type="button" aria-label="Profile">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5"/></svg>
+        </button>
+        <button class="dock-item" data-index="4" type="button" aria-label="Alerts">
+          <svg viewBox="0 0 24 24"><path d="M18 16v-5a6 6 0 1 0-12 0v5l-2 2v1h16v-1l-2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+        </button>
+      </div>
+
+      <span class="home-indicator" aria-hidden="true"></span>
+    </nav>
+  </div>
+
+  <script>
+    const items = [...document.querySelectorAll('.dock-item')];
+    const bubble = document.getElementById('dockBubble');
+    const path = document.getElementById('dockPath');
+    const clipPath = document.getElementById('dockClipPath');
+    const glowPath = document.getElementById('dockGlowPath');
+    const waveBack = document.getElementById('waveBack');
+    const waveFront = document.getElementById('waveFront');
+    const waveSurface = document.getElementById('waveSurface');
+    const bubbleLayer = document.getElementById('bubbleLayer');
+    const beamStop2 = document.getElementById('beamStop2');
+    const beamStop3 = document.getElementById('beamStop3');
+    const hdrBeamStop2 = document.getElementById('hdrBeamStop2');
+    const hdrBeamStop3 = document.getElementById('hdrBeamStop3');
+    const hdrWaveBack = document.getElementById('hdrWaveBack');
+    const hdrWaveFront = document.getElementById('hdrWaveFront');
+    const hdrRipple = document.getElementById('hdrRipple');
+    const headerZoneLabel = document.getElementById('headerZoneLabel');
+    const brandBtn = document.getElementById('brandBtn');
+
+    const loginBtn = document.getElementById('loginBtn');
+    const loginBtnText = document.getElementById('loginBtnText');
+    const authModal = document.getElementById('authModal');
+    const authCloseBtn = document.getElementById('authCloseBtn');
+    const googleAuthBtn = document.getElementById('googleAuthBtn');
+    const googleAuthText = document.getElementById('googleAuthText');
+    const authStatus = document.getElementById('authStatus');
+
+    const svgs = items.map((el) => el.querySelector('svg').outerHTML);
+
+    const centers = [56, 128, 200, 272, 344];
+    const zoneNames = ['HOME ZONE', 'LIKES ZONE', 'CREATE ZONE', 'PROFILE ZONE', 'ALERTS ZONE'];
+
+    const themes = [
+      {
+        back: 'rgba(14, 165, 233, 0.38)',
+        front: 'rgba(56, 189, 248, 0.52)',
+        surface: 'rgba(186, 230, 253, 0.95)',
+        bubbleBg: 'rgba(2, 132, 199, 0.92)',
+        glowMain: 'rgba(56, 189, 248, 0.5)',
+        glowSub: 'rgba(125, 211, 252, 0.28)',
+        beam2: '#38bdf8',
+        beam3: '#bae6fd'
+      },
+      {
+        back: 'rgba(225, 29, 72, 0.34)',
+        front: 'rgba(251, 113, 133, 0.48)',
+        surface: 'rgba(254, 205, 211, 0.95)',
+        bubbleBg: 'rgba(190, 18, 60, 0.92)',
+        glowMain: 'rgba(251, 113, 133, 0.5)',
+        glowSub: 'rgba(244, 63, 94, 0.28)',
+        beam2: '#fb7185',
+        beam3: '#fda4af'
+      },
+      {
+        back: 'rgba(13, 148, 136, 0.36)',
+        front: 'rgba(45, 212, 191, 0.52)',
+        surface: 'rgba(153, 246, 228, 0.95)',
+        bubbleBg: 'rgba(15, 118, 110, 0.92)',
+        glowMain: 'rgba(45, 212, 191, 0.5)',
+        glowSub: 'rgba(20, 184, 166, 0.28)',
+        beam2: '#2dd4bf',
+        beam3: '#99f6e4'
+      },
+      {
+        back: 'rgba(124, 58, 237, 0.36)',
+        front: 'rgba(167, 139, 250, 0.52)',
+        surface: 'rgba(221, 214, 254, 0.95)',
+        bubbleBg: 'rgba(109, 40, 217, 0.92)',
+        glowMain: 'rgba(167, 139, 250, 0.52)',
+        glowSub: 'rgba(139, 92, 246, 0.28)',
+        beam2: '#a78bfa',
+        beam3: '#c4b5fd'
+      },
+      {
+        back: 'rgba(217, 119, 6, 0.36)',
+        front: 'rgba(251, 191, 36, 0.5)',
+        surface: 'rgba(254, 243, 199, 0.95)',
+        bubbleBg: 'rgba(180, 83, 9, 0.92)',
+        glowMain: 'rgba(251, 191, 36, 0.5)',
+        glowSub: 'rgba(245, 158, 11, 0.28)',
+        beam2: '#fbbf24',
+        beam3: '#fde68a'
+      }
+    ];
+
+    let activeThemeIdx = 1;
+    let targetCx = centers[1];
+    let currentCx = centers[1];
+    let splashEnergy = 0;
+    let phase = 0;
+
+    function applyTheme(idx) {
+      activeThemeIdx = idx % themes.length;
+      const t = themes[activeThemeIdx];
+      const root = document.documentElement.style;
+      root.setProperty('--water-back', t.back);
+      root.setProperty('--water-front', t.front);
+      root.setProperty('--water-surface', t.surface);
+      root.setProperty('--bubble-bg', t.bubbleBg);
+      root.setProperty('--glow-main', t.glowMain);
+      root.setProperty('--glow-sub', t.glowSub);
+      beamStop2.setAttribute('stop-color', t.beam2);
+      beamStop3.setAttribute('stop-color', t.beam3);
+      hdrBeamStop2.setAttribute('stop-color', t.beam2);
+      hdrBeamStop3.setAttribute('stop-color', t.beam3);
+    }
+
+    function triggerHeaderRipple(cx = 230) {
+      hdrRipple.setAttribute('cx', cx);
+      hdrRipple.classList.remove('is-active');
+      void hdrRipple.offsetWidth;
+      hdrRipple.classList.add('is-active');
+    }
+
+    function spawnBubbles(cx) {
+      const count = 8;
+      for (let i = 0; i < count; i++) {
+        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        const r = (2.2 + Math.random() * 4.2).toFixed(1);
+        const x = (cx + (Math.random() - 0.5) * 44).toFixed(1);
+        const y = (46 + Math.random() * 14).toFixed(1);
+        const drift = ((Math.random() - 0.5) * 26).toFixed(1) + 'px';
+        const dur = (0.9 + Math.random() * 0.7).toFixed(2) + 's';
+
+        c.setAttribute('cx', x);
+        c.setAttribute('cy', y);
+        c.setAttribute('r', r);
+        c.setAttribute('class', 'water-bubble');
+        c.style.setProperty('--drift', drift);
+        c.style.setProperty('--dur', dur);
+
+        bubbleLayer.appendChild(c);
+        setTimeout(() => c.remove(), 1800);
+      }
+    }
+
+    function buildPath(cx, idx) {
+      const isEdge = idx === 0 || idx === 4;
+      const span = isEdge ? 34 : 52;
+      const depth = isEdge ? 26 : 38;
+      const left = Math.max(36, cx - span);
+      const right = Math.min(364, cx + span);
+
+      const cp1 = left + (cx - left) * 0.55;
+      const cp2 = cx - (cx - left) * 0.3;
+      const cp3 = cx + (right - cx) * 0.3;
+      const cp4 = right - (right - cx) * 0.55;
+
+      return [
+        'M 24 12',
+        `L ${left} 12`,
+        `C ${cp1} 12 ${cp2} ${depth} ${cx} ${depth}`,
+        `C ${cp3} ${depth} ${cp4} 12 ${right} 12`,
+        'L 376 12',
+        'A 26 26 0 0 1 376 64',
+        'L 24 64',
+        'A 26 26 0 0 1 24 12 Z'
+      ].join(' ');
+    }
+
+    function moveDock(idx, triggerSplash = true) {
+      items.forEach((el, i) => el.classList.toggle('is-active', i === idx));
+
+      const cx = centers[idx];
+      targetCx = cx;
+      applyTheme(idx);
+      headerZoneLabel.textContent = zoneNames[idx] || 'WAVE ZONE';
+
+      if (triggerSplash) {
+        splashEnergy = 1;
+        phase = 0;
+        spawnBubbles(cx);
+        triggerHeaderRipple(110 + idx * 60);
+      }
+
+      bubble.innerHTML = svgs[idx];
+      bubble.style.left = (cx / 400 * 100) + '%';
+      bubble.style.top = (idx === 0 || idx === 4) ? '-10px' : '-13px';
+
+      const d = buildPath(cx, idx);
+      path.setAttribute('d', d);
+      clipPath.setAttribute('d', d);
+      glowPath.setAttribute('d', d);
+    }
+
+    function renderWater() {
+      currentCx += (targetCx - currentCx) * 0.16;
+
+      if (splashEnergy > 0.01) {
+        phase += 0.22;
+        splashEnergy *= 0.92;
+      } else {
+        splashEnergy = 0;
+      }
+
+      const baseLevel = 14;
+      const ampFront = splashEnergy * 8.5;
+      const ampBack = splashEnergy * 5.5;
+
+      const frontSurf = [];
+      const backSurf = [];
+
+      for (let x = 0; x <= 400; x += 16) {
+        const dist = (x - currentCx) / 62;
+        const ripple = Math.exp(-(dist * dist)) * Math.sin(phase * 1.8 - Math.abs(x - currentCx) * 0.04) * splashEnergy * 10;
+        const yF = baseLevel + Math.sin(x * 0.045 + phase) * ampFront - ripple;
+        const yB = (baseLevel - 2) + Math.cos(x * 0.035 - phase * 0.8) * ampBack - ripple * 0.65;
+
+        frontSurf.push(`${x === 0 ? 'M' : 'L'} ${x} ${yF.toFixed(2)}`);
+        backSurf.push(`${x === 0 ? 'M' : 'L'} ${x} ${yB.toFixed(2)}`);
+      }
+
+      waveFront.setAttribute('d', `${frontSurf.join(' ')} L 400 76 L 0 76 Z`);
+      waveBack.setAttribute('d', `${backSurf.join(' ')} L 400 76 L 0 76 Z`);
+      waveSurface.setAttribute('d', frontSurf.join(' '));
+
+      const hBase = 26;
+      const hAmp = 1.4 + splashEnergy * 5.2;
+      const hFront = [];
+      const hBack = [];
+      for (let x = 0; x <= 460; x += 20) {
+        const yHF = hBase + Math.sin(x * 0.032 + phase * 1.1) * hAmp;
+        const yHB = (hBase - 4) + Math.cos(x * 0.025 - phase * 0.9) * (hAmp * 0.75);
+        hFront.push(`${x === 0 ? 'M' : 'L'} ${x} ${yHF.toFixed(2)}`);
+        hBack.push(`${x === 0 ? 'M' : 'L'} ${x} ${yHB.toFixed(2)}`);
+      }
+      hdrWaveFront.setAttribute('d', `${hFront.join(' ')} L 460 48 L 0 48 Z`);
+      hdrWaveBack.setAttribute('d', `${hBack.join(' ')} L 460 48 L 0 48 Z`);
+
+      requestAnimationFrame(renderWater);
+    }
+
+    function openAuthModal() {
+      authModal.classList.add('is-open');
+      authModal.setAttribute('aria-hidden', 'false');
+      triggerHeaderRipple(390);
+    }
+
+    function closeAuthModal() {
+      authModal.classList.remove('is-open');
+      authModal.setAttribute('aria-hidden', 'true');
+    }
+
+    loginBtn.addEventListener('click', openAuthModal);
+    authCloseBtn.addEventListener('click', closeAuthModal);
+    authModal.addEventListener('click', (e) => {
+      if (e.target === authModal) closeAuthModal();
+    });
+
+    googleAuthBtn.addEventListener('click', () => {
+      googleAuthBtn.classList.add('is-loading');
+      googleAuthText.textContent = 'Connecting to Google...';
+      authStatus.textContent = 'গুগল অ্যাকাউন্ট ভেরিফাই করা হচ্ছে...';
+      splashEnergy = 1;
+      spawnBubbles(targetCx);
+
+      setTimeout(() => {
+        googleAuthBtn.classList.remove('is-loading');
+        googleAuthText.textContent = 'Connected with Google';
+        loginBtnText.textContent = 'Google Linked';
+        authStatus.textContent = 'গুগলের সাথে সফলভাবে লিংক হয়েছে (UI Preview)';
+      }, 1100);
+    });
+
+    items.forEach((btn, idx) => btn.addEventListener('click', () => moveDock(idx, true)));
+
+    brandBtn.addEventListener('click', () => {
+      moveDock(0, true);
+      triggerHeaderRipple(95);
+    });
+
+    moveDock(1, false);
+    renderWater();
+  </script>
+</body>
+</html>

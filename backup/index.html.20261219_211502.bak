@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Site</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-content"></main>
+
+  <div class="dock-wrap">
+    <nav class="glass-dock" aria-label="Bottom Navigation">
+      <div id="dockBubble" class="dock-bubble" aria-hidden="true"></div>
+
+      <svg class="dock-bg" viewBox="0 0 400 76" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="dockBorderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85" />
+            <stop offset="50%" stop-color="#ffffff" stop-opacity="0.25" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.75" />
+          </linearGradient>
+        </defs>
+        <path id="dockPath" d="M 24 12 L 376 12 A 26 26 0 0 1 376 64 L 24 64 A 26 26 0 0 1 24 12 Z" />
+      </svg>
+
+      <div class="dock-items">
+        <button class="dock-item" data-index="0" type="button" aria-label="Home">
+          <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+        </button>
+        <button class="dock-item is-active" data-index="1" type="button" aria-label="Likes">
+          <svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.7-9.5-9.4C1.1 7.7 3.5 4.5 7 4.5c2 0 3.7 1 5 2.5 1.3-1.5 3-2.5 5-2.5 3.5 0 5.9 3.2 4.5 6.6-2 4.7-9.5 9.4-9.5 9.4z"/></svg>
+        </button>
+        <button class="dock-item" data-index="2" type="button" aria-label="Add">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+        </button>
+        <button class="dock-item" data-index="3" type="button" aria-label="Profile">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5"/></svg>
+        </button>
+        <button class="dock-item" data-index="4" type="button" aria-label="Alerts">
+          <svg viewBox="0 0 24 24"><path d="M18 16v-5a6 6 0 1 0-12 0v5l-2 2v1h16v-1l-2-2z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+        </button>
+      </div>
+
+      <span class="home-indicator" aria-hidden="true"></span>
+    </nav>
+  </div>
+
+  <script>
+    const items = [...document.querySelectorAll('.dock-item')];
+    const bubble = document.getElementById('dockBubble');
+    const path = document.getElementById('dockPath');
+    const svgs = items.map((el) => el.querySelector('svg').outerHTML);
+
+    // 5 columns with 14px side padding inside 400 viewBox -> ~ [54, 127, 200, 273, 346]
+    const centers = [56, 128, 200, 272, 344];
+
+    function buildPath(cx, idx) {
+      const isEdge = idx === 0 || idx === 4;
+      const span = isEdge ? 34 : 52;
+      const depth = isEdge ? 26 : 38;
+      const left = Math.max(36, cx - span);
+      const right = Math.min(364, cx + span);
+
+      const cp1 = left + (cx - left) * 0.55;
+      const cp2 = cx - (cx - left) * 0.3;
+      const cp3 = cx + (right - cx) * 0.3;
+      const cp4 = right - (right - cx) * 0.55;
+
+      return [
+        'M 24 12',
+        `L ${left} 12`,
+        `C ${cp1} 12 ${cp2} ${depth} ${cx} ${depth}`,
+        `C ${cp3} ${depth} ${cp4} 12 ${right} 12`,
+        'L 376 12',
+        'A 26 26 0 0 1 376 64',
+        'L 24 64',
+        'A 26 26 0 0 1 24 12 Z'
+      ].join(' ');
+    }
+
+    function moveDock(idx) {
+      items.forEach((el, i) => el.classList.toggle('is-active', i === idx));
+
+      const cx = centers[idx];
+      bubble.innerHTML = svgs[idx];
+      bubble.style.left = (cx / 400 * 100) + '%';
+      bubble.style.top = (idx === 0 || idx === 4) ? '-10px' : '-13px';
+      path.setAttribute('d', buildPath(cx, idx));
+    }
+
+    items.forEach((btn, idx) => btn.addEventListener('click', () => moveDock(idx)));
+    moveDock(1);
+  </script>
+</body>
+</html>

@@ -1,0 +1,416 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --water-back: rgba(14, 165, 233, 0.38);
+  --water-front: rgba(45, 212, 191, 0.5);
+  --water-surface: rgba(165, 243, 252, 0.92);
+  --bubble-bg: rgba(15, 118, 110, 0.92);
+  --glow-main: rgba(45, 212, 191, 0.45);
+  --glow-sub: rgba(56, 189, 248, 0.25);
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1e293b 0%, #090d16 70%);
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Top Floating Glass Header */
+.header-wrap {
+  position: sticky;
+  top: 10px;
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  padding: 0 10px;
+  pointer-events: none;
+}
+
+.glass-header {
+  position: relative;
+  width: min(100%, 460px);
+  height: 60px;
+  pointer-events: auto;
+  border-radius: 24px;
+}
+
+.header-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 12px var(--glow-main))
+          drop-shadow(0 8px 26px rgba(0, 0, 0, 0.42));
+  transition: filter 0.45s ease;
+}
+
+.header-glass-path {
+  fill: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  stroke: url(#headerBorderGrad);
+  stroke-width: 1.5;
+}
+
+.header-glow-path {
+  fill: none;
+  stroke: url(#headerBeamGrad);
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-dasharray: 110 290;
+  animation: headerBeam 4.4s linear infinite;
+  opacity: 0.95;
+}
+
+@keyframes headerBeam {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -800;
+  }
+}
+
+.header-water-back {
+  fill: var(--water-back);
+  opacity: 0.55;
+  transition: fill 0.45s ease;
+}
+
+.header-water-front {
+  fill: var(--water-front);
+  opacity: 0.42;
+  transition: fill 0.45s ease;
+}
+
+.header-ripple {
+  fill: none;
+  stroke: var(--water-surface);
+  stroke-width: 1.6;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.header-ripple.is-active {
+  animation: headerRipple 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes headerRipple {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.25);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+.header-inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 0 12px 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  background: transparent;
+  color: #f8fafc;
+  cursor: pointer;
+  padding: 4px 6px 4px 2px;
+  border-radius: 16px;
+  transition: transform 0.2s ease;
+}
+
+.brand-chip:active {
+  transform: scale(0.96);
+}
+
+.brand-orb {
+  width: 36px;
+  height: 36px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.45), var(--bubble-bg));
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 16px var(--glow-main);
+  transition: background 0.45s ease, box-shadow 0.45s ease;
+}
+
+.brand-orb svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.brand-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.12;
+}
+
+.brand-title {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  background: linear-gradient(90deg, #ffffff 0%, var(--water-surface) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.brand-sub {
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: rgba(226, 232, 240, 0.72);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hdr-btn {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(15, 23, 42, 0.45);
+  color: #f8fafc;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hdr-btn:hover {
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 0 14px var(--glow-sub);
+}
+
+.hdr-btn:active {
+  transform: scale(0.95);
+}
+
+.hdr-btn svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hdr-btn.is-primary {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), var(--bubble-bg));
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+/* Page Content */
+.page-content {
+  min-height: 100vh;
+  padding: 28px 16px 120px;
+}
+
+/* Bottom Dock */
+.dock-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.glass-dock {
+  position: relative;
+  width: min(96%, 420px);
+  height: 76px;
+  pointer-events: auto;
+}
+
+.dock-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 11px var(--glow-main))
+          drop-shadow(0 0 24px var(--glow-sub));
+  transition: filter 0.45s ease;
+}
+
+.dock-bg path.dock-glass {
+  fill: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  stroke: url(#dockBorderGrad);
+  stroke-width: 1.6;
+}
+
+.dock-bg path.dock-glow-line {
+  fill: none;
+  stroke: url(#dockBeamGrad);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 95 260;
+  animation: borderBeam 3.6s linear infinite;
+  opacity: 0.95;
+}
+
+.water-layer {
+  pointer-events: none;
+}
+
+.water-wave-back {
+  fill: var(--water-back);
+  transition: fill 0.45s ease;
+}
+
+.water-wave-front {
+  fill: var(--water-front);
+  transition: fill 0.45s ease;
+}
+
+.water-surface-line {
+  fill: none;
+  stroke: var(--water-surface);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  transition: stroke 0.45s ease;
+}
+
+.water-bubble {
+  fill: rgba(255, 255, 255, 0.35);
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 1.1;
+  animation: riseBubble var(--dur, 1.3s) ease-out forwards;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes riseBubble {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.4);
+  }
+  20% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift, 0px), -42px) scale(1.15);
+  }
+}
+
+@keyframes borderBeam {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -710;
+  }
+}
+
+.dock-items {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  padding: 12px 14px 0;
+}
+
+.dock-item {
+  border: 0;
+  background: transparent;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: rgba(248, 250, 252, 0.92);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.dock-item svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dock-item.is-active {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.dock-bubble {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--bubble-bg);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  box-shadow: 0 0 18px var(--glow-main), 0 8px 24px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(12px);
+  display: grid;
+  place-items: center;
+  z-index: 3;
+  pointer-events: none;
+  transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              top 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              background 0.45s ease,
+              box-shadow 0.45s ease;
+}
+
+.dock-bubble svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.home-indicator {
+  display: none;
+}

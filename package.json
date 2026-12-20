@@ -1,0 +1,7 @@
+{
+  "name": "aura-wave",
+  "private": true,
+  "scripts": {
+    "dev3": "http-server -p 8081 -c-1 -a 0.0.0.0"
+  }
+}

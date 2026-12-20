@@ -1,0 +1,200 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --water-back: rgba(14, 165, 233, 0.38);
+  --water-front: rgba(45, 212, 191, 0.5);
+  --water-surface: rgba(165, 243, 252, 0.92);
+  --bubble-bg: rgba(15, 118, 110, 0.92);
+  --glow-main: rgba(45, 212, 191, 0.45);
+  --glow-sub: rgba(56, 189, 248, 0.25);
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1e293b 0%, #090d16 70%);
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.page-content {
+  min-height: 100vh;
+  padding: 24px 16px 120px;
+}
+
+.dock-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.glass-dock {
+  position: relative;
+  width: min(96%, 420px);
+  height: 76px;
+  pointer-events: auto;
+}
+
+.dock-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 11px var(--glow-main))
+          drop-shadow(0 0 24px var(--glow-sub));
+  transition: filter 0.45s ease;
+}
+
+.dock-bg path.dock-glass {
+  fill: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  stroke: url(#dockBorderGrad);
+  stroke-width: 1.6;
+}
+
+.dock-bg path.dock-glow-line {
+  fill: none;
+  stroke: url(#dockBeamGrad);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 95 260;
+  animation: borderBeam 3.6s linear infinite;
+  opacity: 0.95;
+}
+
+.water-layer {
+  pointer-events: none;
+}
+
+.water-wave-back {
+  fill: var(--water-back);
+  transition: fill 0.45s ease;
+}
+
+.water-wave-front {
+  fill: var(--water-front);
+  transition: fill 0.45s ease;
+}
+
+.water-surface-line {
+  fill: none;
+  stroke: var(--water-surface);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  transition: stroke 0.45s ease;
+}
+
+.water-bubble {
+  fill: rgba(255, 255, 255, 0.35);
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 1.1;
+  animation: riseBubble var(--dur, 1.3s) ease-out forwards;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes riseBubble {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.4);
+  }
+  20% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift, 0px), -42px) scale(1.15);
+  }
+}
+
+@keyframes borderBeam {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -710;
+  }
+}
+
+.dock-items {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  padding: 12px 14px 0;
+}
+
+.dock-item {
+  border: 0;
+  background: transparent;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: rgba(248, 250, 252, 0.92);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.dock-item svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dock-item.is-active {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.dock-bubble {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--bubble-bg);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  box-shadow: 0 0 18px var(--glow-main), 0 8px 24px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(12px);
+  display: grid;
+  place-items: center;
+  z-index: 3;
+  pointer-events: none;
+  transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              top 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              background 0.45s ease,
+              box-shadow 0.45s ease;
+}
+
+.dock-bubble svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.home-indicator {
+  display: none;
+}
